@@ -139,18 +139,38 @@ function setMode(minutes, button) {
 
   document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
   button.classList.add('active');
-  updateModeIndicator(button);
+  moveIndicator(button);
   showModeTip(currentMode);
   updateDisplay();
 }
 
-function updateModeIndicator(button, animate = true) {
-  const modes = button.closest('.modes');
-  const indicator = modes.querySelector('.mode-indicator');
-  if (!animate) modes.classList.remove('is-ready');
-  indicator.style.width = `${button.offsetWidth}px`;
-  indicator.style.transform = `translateX(${button.offsetLeft}px)`;
-  if (!animate) requestAnimationFrame(() => modes.classList.add('is-ready'));
+function moveIndicator(activeBtn) {
+  const modes = activeBtn.closest('.modes');
+  const indicator = modes.querySelector('.tab-indicator');
+  indicator.style.width = `${activeBtn.offsetWidth}px`;
+  indicator.style.height = `${activeBtn.offsetHeight}px`;
+  indicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
+}
+
+function resizeModeIndicator() {
+  moveIndicator(document.querySelector('.mode-btn.active'));
+}
+
+function initializeModeIndicator() {
+  const modesContainer = document.querySelector('.modes');
+  moveIndicator(modesContainer.querySelector('.mode-btn.active'));
+  requestAnimationFrame(() => modesContainer.classList.add('is-ready'));
+}
+
+function observeModeIndicatorSize() {
+  const modesContainer = document.querySelector('.modes');
+  if ('ResizeObserver' in window) {
+    const modesObserver = new ResizeObserver(resizeModeIndicator);
+    modesObserver.observe(modesContainer);
+    modesContainer.querySelectorAll('.mode-btn').forEach(button => modesObserver.observe(button));
+  }
+  window.addEventListener('resize', resizeModeIndicator, { passive: true });
+  if (document.fonts?.ready) document.fonts.ready.then(resizeModeIndicator);
 }
 
 function showModeTip(mode) {
@@ -431,16 +451,5 @@ document.addEventListener('visibilitychange', () => {
 setTheme(state.theme);
 renderStats();
 updateDisplay();
-const activeModeButton = document.querySelector('.mode-btn.active');
-updateModeIndicator(activeModeButton, false);
-const modesContainer = document.querySelector('.modes');
-if ('ResizeObserver' in window) {
-  const modesObserver = new ResizeObserver(() => updateModeIndicator(document.querySelector('.mode-btn.active'), false));
-  modesObserver.observe(modesContainer);
-  modesContainer.querySelectorAll('.mode-btn').forEach(button => modesObserver.observe(button));
-} else {
-  window.addEventListener('resize', () => updateModeIndicator(document.querySelector('.mode-btn.active'), false), { passive: true });
-}
-if (document.fonts?.ready) {
-  document.fonts.ready.then(() => updateModeIndicator(document.querySelector('.mode-btn.active'), false));
-}
+initializeModeIndicator();
+observeModeIndicatorSize();
