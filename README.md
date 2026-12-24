@@ -9,9 +9,14 @@ A simple, lightweight, and ad-free **Pomodoro Timer** web app built to help you 
   - **Focus:** 25 minutes
   - **Short Break:** 5 minutes
   - **Long Break:** 15 minutes
-- **Easy Controls:** **Start**, **Pause**, and **Reset** buttons.
+- **Easy Controls:** **Mulai**, **Jeda**, dan **Ulang**.
 - **Dynamic Tab Title:** Remaining time updates live in your browser tab.
-- **Dark Mode UI:** Clean, distraction-free interface that is easy on the eyes.
+- **Daily Statistics:** Sessions and focus minutes are saved locally.
+- **Daily Goal:** Choose a target of 4–12 focus sessions.
+- **7-Day History:** Track recent sessions in a simple chart.
+- **Streak:** See consecutive days with at least one completed focus session.
+- **Automatic Transitions:** Automatically start the next focus or break timer.
+- **Theme and Sound:** Switch between dark and light themes and toggle the completion chime.
 
 ##  How to Use
 1. Open the live demo link above (or open `index.html` directly in your browser).

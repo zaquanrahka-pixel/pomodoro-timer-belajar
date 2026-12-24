@@ -4,24 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pomodoro Timer</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <h1>Pomodoro Timer</h1>
-    <div class="modes">
-      <button class="mode-btn active" onclick="setMode(25, this)">Focus</button>
-      <button class="mode-btn" onclick="setMode(5, this)">Short Break</button>
-      <button class="mode-btn" onclick="setMode(15, this)">Long Break</button>
-    </div>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Belajar dengan fokus</p>
+        <h1>Pomodoro Timer</h1>
+      </div>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Ganti tema" title="Ganti tema">☾</button>
+    </header>
 
-    <div class="timer" id="display">25:00</div>
+    <main>
+      <section class="timer-card" aria-label="Timer Pomodoro">
+        <div class="modes" role="group" aria-label="Mode timer">
+          <button class="mode-btn active" type="button" data-mode="focus" data-minutes="25">Focus</button>
+          <button class="mode-btn" type="button" data-mode="short" data-minutes="5">Short Break</button>
+          <button class="mode-btn" type="button" data-mode="long" data-minutes="15">Long Break</button>
+        </div>
 
-    <div class="controls">
-      <button id="startBtn" onclick="startTimer()">Start</button>
-      <button id="pauseBtn" onclick="pauseTimer()">Pause</button>
-      <button id="resetBtn" onclick="resetTimer()">Reset</button>
-    </div>
+        <div class="timer-ring" id="timerRing">
+          <div class="timer" id="display">25:00</div>
+          <div class="timer-status" id="timerStatus">Siap fokus</div>
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" type="button">Mulai</button>
+          <button id="pauseBtn" type="button" disabled>Jeda</button>
+          <button id="resetBtn" type="button">Ulang</button>
+        </div>
+
+        <div class="preferences">
+          <label><input id="autoStart" type="checkbox"> Mulai otomatis</label>
+          <label><input id="soundEnabled" type="checkbox" checked> Suara</label>
+        </div>
+      </section>
+
+      <section class="stats-card" aria-label="Statistik harian">
+        <div class="stats-header">
+          <div>
+            <p class="eyebrow">Hari ini</p>
+            <h2>Produktivitas</h2>
+          </div>
+          <label class="goal-control">
+            Target
+            <select id="dailyGoal" aria-label="Target sesi harian">
+              <option value="4">4 sesi</option>
+              <option value="6">6 sesi</option>
+              <option value="8" selected>8 sesi</option>
+              <option value="10">10 sesi</option>
+              <option value="12">12 sesi</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="progress-track" aria-label="Kemajuan target harian">
+          <div class="progress-bar" id="goalProgress"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <strong id="todaySessions">0</strong>
+            <span>Sesi selesai</span>
+          </div>
+          <div class="stat">
+            <strong id="todayMinutes">0</strong>
+            <span>Menit fokus</span>
+          </div>
+          <div class="stat">
+            <strong id="currentStreak">0</strong>
+            <span>Hari berturut</span>
+          </div>
+        </div>
+
+        <div class="history-header">
+          <h3>7 hari terakhir</h3>
+          <button id="resetStatsBtn" class="text-btn" type="button">Reset</button>
+        </div>
+        <div class="history-chart" id="historyChart" aria-label="Grafik sesi tujuh hari terakhir"></div>
+      </section>
+    </main>
   </div>
   <script src="script.js"></script>
 </body>
