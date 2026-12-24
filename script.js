@@ -144,10 +144,13 @@ function setMode(minutes, button) {
   updateDisplay();
 }
 
-function updateModeIndicator(button) {
+function updateModeIndicator(button, animate = true) {
   const modes = button.closest('.modes');
-  modes.style.setProperty('--indicator-left', `${button.offsetLeft}px`);
-  modes.style.setProperty('--indicator-width', `${button.offsetWidth}px`);
+  const indicator = modes.querySelector('.mode-indicator');
+  if (!animate) modes.classList.remove('is-ready');
+  indicator.style.width = `${button.offsetWidth}px`;
+  indicator.style.transform = `translateX(${button.offsetLeft}px)`;
+  if (!animate) requestAnimationFrame(() => modes.classList.add('is-ready'));
 }
 
 function showModeTip(mode) {
@@ -429,10 +432,15 @@ setTheme(state.theme);
 renderStats();
 updateDisplay();
 const activeModeButton = document.querySelector('.mode-btn.active');
-updateModeIndicator(activeModeButton);
+updateModeIndicator(activeModeButton, false);
 const modesContainer = document.querySelector('.modes');
 if ('ResizeObserver' in window) {
-  new ResizeObserver(() => updateModeIndicator(document.querySelector('.mode-btn.active'))).observe(modesContainer);
+  const modesObserver = new ResizeObserver(() => updateModeIndicator(document.querySelector('.mode-btn.active'), false));
+  modesObserver.observe(modesContainer);
+  modesContainer.querySelectorAll('.mode-btn').forEach(button => modesObserver.observe(button));
 } else {
-  window.addEventListener('resize', () => updateModeIndicator(document.querySelector('.mode-btn.active')), { passive: true });
+  window.addEventListener('resize', () => updateModeIndicator(document.querySelector('.mode-btn.active'), false), { passive: true });
+}
+if (document.fonts?.ready) {
+  document.fonts.ready.then(() => updateModeIndicator(document.querySelector('.mode-btn.active'), false));
 }
