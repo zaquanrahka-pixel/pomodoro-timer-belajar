@@ -1,1 +1,66 @@
-
+body {
+  font-family: Arial, sans-serif;
+  background-color: #1e1e2e;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+.container {
+  background-color: #2b2b3d;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 360px;
+}
+h1 {
+  margin-top: 0;
+  font-size: 24px;
+}
+.modes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.mode-btn {
+  background: #3e3e57;
+  color: #ccc;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.mode-btn.active {
+  background: #ff5c5c;
+  color: #fff;
+  font-weight: bold;
+}
+.timer {
+  font-size: 64px;
+  font-weight: bold;
+  margin: 20px 0;
+  letter-spacing: 2px;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.controls button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+#startBtn { background: #4caf50; color: white; }
+#pauseBtn { background: #ff9800; color: white; }
+#resetBtn { background: #607d8b; color: white; }
+.controls button:hover { opacity: 0.9; }
