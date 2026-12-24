@@ -20,7 +20,16 @@ let endsAt = null;
 
 function loadState() {
   try {
-    return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY)) };
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!saved || typeof saved !== 'object') return { ...defaultState };
+    return {
+      ...defaultState,
+      sessions: saved.sessions && typeof saved.sessions === 'object' ? saved.sessions : {},
+      goal: [4, 6, 8, 10, 12].includes(Number(saved.goal)) ? Number(saved.goal) : 8,
+      theme: saved.theme === 'light' ? 'light' : 'dark',
+      autoStart: saved.autoStart === true,
+      soundEnabled: saved.soundEnabled !== false
+    };
   } catch {
     return { ...defaultState };
   }
@@ -35,13 +44,19 @@ function dateKey(date = new Date()) {
 }
 
 function getToday() {
-  return state.sessions[dateKey()] || { sessions: 0, minutes: 0 };
+  const today = state.sessions[dateKey()];
+  if (!today || typeof today !== 'object') return { sessions: 0, minutes: 0 };
+  return {
+    sessions: Number.isFinite(today.sessions) && today.sessions >= 0 ? today.sessions : 0,
+    minutes: Number.isFinite(today.minutes) && today.minutes >= 0 ? today.minutes : 0
+  };
 }
 
 function setTheme(theme) {
   state.theme = theme;
   document.documentElement.dataset.theme = theme;
   document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀' : '☾';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171722' : '#f1f2f7';
   saveState();
 }
 
@@ -117,6 +132,7 @@ function completeTimer() {
   pauseTimer();
   playChime();
 
+  let reachedGoal = false;
   if (currentMode === 'focus') {
     const key = dateKey();
     const today = state.sessions[key] || { sessions: 0, minutes: 0 };
@@ -125,6 +141,7 @@ function completeTimer() {
     state.sessions[key] = today;
     saveState();
     renderStats();
+    reachedGoal = today.sessions === state.goal;
   }
 
   if ('Notification' in window && Notification.permission === 'granted') {
@@ -132,6 +149,9 @@ function completeTimer() {
       body: currentMode === 'focus' ? 'Waktunya istirahat sebentar.' : 'Siap kembali fokus?',
     });
   }
+
+  if (reachedGoal) showToast(`Target harian tercapai! ${state.goal} sesi selesai.`);
+  else showToast(currentMode === 'focus' ? 'Sesi fokus selesai. Istirahat sebentar!' : 'Istirahat selesai. Saatnya fokus!');
 
   const nextMode = currentMode === 'focus'
     ? (getToday().sessions % 4 === 0 ? 'long' : 'short')
@@ -165,6 +185,15 @@ function playChime() {
   });
 }
 
+let toastTimer = null;
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 3500);
+}
+
 function calculateStreak() {
   let streak = 0;
   const cursor = new Date();
@@ -192,6 +221,7 @@ function renderStats() {
 
   const progress = Math.min(100, (today.sessions / state.goal) * 100);
   document.getElementById('goalProgress').style.width = `${progress}%`;
+  document.getElementById('goalTrack').setAttribute('aria-valuenow', String(Math.round(progress)));
 
   const chart = document.getElementById('historyChart');
   chart.innerHTML = '';
@@ -253,6 +283,41 @@ document.getElementById('resetStatsBtn').addEventListener('click', () => {
     state.sessions = {};
     saveState();
     renderStats();
+  }
+});
+
+document.getElementById('notificationBtn').addEventListener('click', async () => {
+  if (!('Notification' in window)) {
+    showToast('Browser ini tidak mendukung notifikasi.');
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+  const button = document.getElementById('notificationBtn');
+  if (permission === 'granted') {
+    button.classList.add('enabled');
+    button.textContent = 'Notifikasi aktif';
+    showToast('Notifikasi browser diaktifkan.');
+  } else {
+    button.classList.remove('enabled');
+    showToast('Izin notifikasi belum diberikan.');
+  }
+});
+
+if ('Notification' in window && Notification.permission === 'granted') {
+  const notificationButton = document.getElementById('notificationBtn');
+  notificationButton.classList.add('enabled');
+  notificationButton.textContent = 'Notifikasi aktif';
+}
+
+document.addEventListener('keydown', event => {
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
+  if (event.code === 'Space') {
+    event.preventDefault();
+    timerId === null ? startTimer() : pauseTimer();
+  }
+  if (event.key.toLowerCase() === 'r') {
+    resetTimer();
   }
 });
 

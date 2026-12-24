@@ -17,6 +17,8 @@ A simple, lightweight, and ad-free **Pomodoro Timer** web app built to help you 
 - **Streak:** See consecutive days with at least one completed focus session.
 - **Automatic Transitions:** Automatically start the next focus or break timer.
 - **Theme and Sound:** Switch between dark and light themes and toggle the completion chime.
+- **Browser Notifications:** Request permission for timer completion notifications.
+- **Keyboard Controls:** Press `Space` to start/pause and `R` to reset the timer.
 
 ##  How to Use
 1. Open the live demo link above (or open `index.html` directly in your browser).

@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171722">
+  <meta name="description" content="Timer Pomodoro sederhana untuk membantu sesi belajar dan istirahat.">
   <title>Pomodoro Timer</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
@@ -25,8 +27,8 @@
           <button class="mode-btn" type="button" data-mode="long" data-minutes="15">Long Break</button>
         </div>
 
-        <div class="timer-ring" id="timerRing">
-          <div class="timer" id="display">25:00</div>
+        <div class="timer-ring" id="timerRing" role="timer" aria-live="off" aria-label="Waktu tersisa">
+          <div class="timer" id="display" aria-live="polite">25:00</div>
           <div class="timer-status" id="timerStatus">Siap fokus</div>
         </div>
 
@@ -39,6 +41,7 @@
         <div class="preferences">
           <label><input id="autoStart" type="checkbox"> Mulai otomatis</label>
           <label><input id="soundEnabled" type="checkbox" checked> Suara</label>
+          <button id="notificationBtn" class="notification-btn" type="button" aria-label="Aktifkan notifikasi browser">Notifikasi</button>
         </div>
       </section>
 
@@ -60,7 +63,7 @@
           </label>
         </div>
 
-        <div class="progress-track" aria-label="Kemajuan target harian">
+        <div class="progress-track" role="progressbar" aria-label="Kemajuan target harian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalTrack">
           <div class="progress-bar" id="goalProgress"></div>
         </div>
 
@@ -87,6 +90,7 @@
       </section>
     </main>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>
