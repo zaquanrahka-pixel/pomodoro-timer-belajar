@@ -1,40 +1,24 @@
-# Pomodoro Timer 
+# Fokus — Latihan Konsentrasi
 
-A simple, lightweight, and ad-free **Pomodoro Timer** web app built to help you stay focused while studying or working. Made with vanilla HTML, CSS, and JavaScript.
+Timer Pomodoro dengan nuansa aplikasi latihan: pilih sesi fokus, ambil jeda, dan lihat progres harianmu. Dibuat dengan HTML, CSS, dan JavaScript tanpa dependensi.
 
-🔗 **Live Demo:** [Try Pomodoro Timer](https://zaquanrahka-pixel.github.io/pomodoro-timer-belajar)
+🔗 **Demo:** [Coba Fokus](https://zaquanrahka-pixel.github.io/pomodoro-timer-belajar)
 
-##  Features
-- **3 Timer Modes:**
-  - **Focus:** 25 minutes
-  - **Short Break:** 5 minutes
-  - **Long Break:** 15 minutes
-- **Easy Controls:** **Mulai**, **Jeda**, dan **Ulang**.
-- **Dynamic Tab Title:** Remaining time updates live in your browser tab.
-- **Daily Statistics:** Sessions and focus minutes are saved locally.
-- **Daily Goal:** Choose a target of 4–12 focus sessions.
-- **7-Day History:** Track recent sessions in a simple chart.
-- **Streak:** See consecutive days with at least one completed focus session.
-- **Automatic Transitions:** Automatically start the next focus or break timer.
-- **Theme and Sound:** Switch between dark and light themes and toggle the completion chime.
-- **Browser Notifications:** Request permission for timer completion notifications.
-- **Keyboard Controls:** Press `Space` to start/pause and `R` to reset the timer.
+## Fitur
 
-##  How to Use
-1. Open the live demo link above (or open `index.html` directly in your browser).
-2. Select a mode (default is **Focus – 25 minutes**).
-3. Click **Start** to begin the countdown.
-4. Take a short break when the timer finishes.
+- **Tiga mode:** Fokus (25 menit), Jeda singkat (5 menit), dan Jeda panjang (15 menit).
+- **Kontrol sederhana:** Mulai sesi, jeda, atau atur ulang timer.
+- **Progres harian:** Catat sesi fokus, menit latihan, target harian, dan hari konsisten.
+- **Aktivitas mingguan:** Lihat jumlah sesi dalam tujuh hari terakhir.
+- **Lanjut otomatis:** Mulai jeda atau sesi berikutnya secara otomatis.
+- **Tampilan gelap/terang** dan bunyi saat sesi selesai.
+- **Notifikasi browser** untuk memberi tahu saat timer selesai.
+- **Shortcut:** `Space` untuk mulai/jeda dan `R` untuk mengatur ulang.
+- Data disimpan secara lokal di browser.
 
-##  Built With
-- HTML5
-- CSS3
-- JavaScript
+## Cara pakai
 
-##  Project Structure
-```text
-pomodoro-timer-belajar/
-├── index.html   # Page structure
-├── style.css    # Styling & Dark Mode
-├── script.js    # Timer logic
-└── README.md    # Documentation
+1. Buka demo atau file `index.html` di browser.
+2. Pilih Fokus atau salah satu mode jeda.
+3. Tekan **Mulai sesi** untuk memulai timer.
+4. Progres dan riwayat sesi akan tercatat otomatis setelah sesi fokus selesai.

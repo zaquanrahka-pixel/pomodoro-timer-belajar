@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171722">
-  <meta name="description" content="Timer Pomodoro sederhana untuk membantu sesi belajar dan istirahat.">
-  <title>Pomodoro Timer</title>
+  <meta name="description" content="Latih fokus dengan sesi Pomodoro, jeda teratur, dan progres harian.">
+  <title>Fokus — Latihan Konsentrasi</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,46 +13,54 @@
   <div class="container">
     <header class="app-header">
       <div>
-        <p class="eyebrow">Belajar dengan fokus</p>
-        <h1>Pomodoro Timer</h1>
+        <p class="eyebrow">KLUB FOKUS <span class="eyebrow-dot"></span> LATIHAN HARIAN</p>
+        <h1>Latih fokusmu.</h1>
+        <p class="header-subtitle">Satu sesi setiap kali. Progres dibangun pelan-pelan.</p>
       </div>
-      <button id="themeBtn" class="icon-btn" type="button" aria-label="Ganti tema" title="Ganti tema">☾</button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Ganti tema" title="Ganti tema">☀</button>
     </header>
 
     <main>
-      <section class="timer-card" aria-label="Timer Pomodoro">
+      <section class="timer-card" aria-label="Timer fokus">
+        <div class="section-heading">
+          <div>
+            <p class="card-kicker">SESI AKTIF</p>
+            <h2>Waktunya fokus</h2>
+          </div>
+          <span class="live-badge" id="phaseBadge"><span></span><span id="phaseLabel">SIAP</span></span>
+        </div>
         <div class="modes" role="group" aria-label="Mode timer">
-          <button class="mode-btn active" type="button" data-mode="focus" data-minutes="25">Focus</button>
-          <button class="mode-btn" type="button" data-mode="short" data-minutes="5">Short Break</button>
-          <button class="mode-btn" type="button" data-mode="long" data-minutes="15">Long Break</button>
+          <button class="mode-btn active" type="button" data-mode="focus" data-minutes="25">Fokus</button>
+          <button class="mode-btn" type="button" data-mode="short" data-minutes="5">Jeda singkat</button>
+          <button class="mode-btn" type="button" data-mode="long" data-minutes="15">Jeda panjang</button>
         </div>
 
         <div class="timer-ring" id="timerRing" role="timer" aria-live="off" aria-label="Waktu tersisa">
           <div class="timer" id="display" aria-live="polite">25:00</div>
-          <div class="timer-status" id="timerStatus">Siap fokus</div>
+          <div class="timer-status" id="timerStatus">Siap mulai</div>
         </div>
 
         <div class="controls">
-          <button id="startBtn" type="button">Mulai</button>
+          <button id="startBtn" type="button">Mulai sesi</button>
           <button id="pauseBtn" type="button" disabled>Jeda</button>
-          <button id="resetBtn" type="button">Ulang</button>
+          <button id="resetBtn" type="button">Atur ulang</button>
         </div>
 
         <div class="preferences">
-          <label><input id="autoStart" type="checkbox"> Mulai otomatis</label>
-          <label><input id="soundEnabled" type="checkbox" checked> Suara</label>
-          <button id="notificationBtn" class="notification-btn" type="button" aria-label="Aktifkan notifikasi browser">Notifikasi</button>
+          <label><input id="autoStart" type="checkbox"> Lanjut otomatis</label>
+          <label><input id="soundEnabled" type="checkbox" checked> Bunyi selesai</label>
+          <button id="notificationBtn" class="notification-btn" type="button" aria-label="Aktifkan notifikasi browser">Izin notifikasi</button>
         </div>
       </section>
 
-      <section class="stats-card" aria-label="Statistik harian">
+      <section class="stats-card" aria-label="Progres latihan">
         <div class="stats-header">
           <div>
-            <p class="eyebrow">Hari ini</p>
-            <h2>Produktivitas</h2>
+            <p class="card-kicker">PROGRES LATIHAN</p>
+            <h2>Hari ini</h2>
           </div>
           <label class="goal-control">
-            Target
+            Target sesi
             <select id="dailyGoal" aria-label="Target sesi harian">
               <option value="4">4 sesi</option>
               <option value="6">6 sesi</option>
@@ -63,6 +71,7 @@
           </label>
         </div>
 
+        <div class="goal-caption"><span>Progres target</span><strong id="goalSummary">0 dari 8 sesi</strong></div>
         <div class="progress-track" role="progressbar" aria-label="Kemajuan target harian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalTrack">
           <div class="progress-bar" id="goalProgress"></div>
         </div>
@@ -70,21 +79,21 @@
         <div class="stats-grid">
           <div class="stat">
             <strong id="todaySessions">0</strong>
-            <span>Sesi selesai</span>
+            <span>Sesi fokus</span>
           </div>
           <div class="stat">
             <strong id="todayMinutes">0</strong>
-            <span>Menit fokus</span>
+            <span>Menit latihan</span>
           </div>
           <div class="stat">
             <strong id="currentStreak">0</strong>
-            <span>Hari berturut</span>
+            <span>Hari konsisten</span>
           </div>
         </div>
 
         <div class="history-header">
-          <h3>7 hari terakhir</h3>
-          <button id="resetStatsBtn" class="text-btn" type="button">Reset</button>
+          <h3>Aktivitas 7 hari</h3>
+          <button id="resetStatsBtn" class="text-btn" type="button">Hapus data</button>
         </div>
         <div class="history-chart" id="historyChart" aria-label="Grafik sesi tujuh hari terakhir"></div>
       </section>

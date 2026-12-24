@@ -56,7 +56,8 @@ function setTheme(theme) {
   state.theme = theme;
   document.documentElement.dataset.theme = theme;
   document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀' : '☾';
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171722' : '#f1f2f7';
+  document.getElementById('themeBtn').setAttribute('aria-label', theme === 'dark' ? 'Ganti ke tema terang' : 'Ganti ke tema gelap');
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101310' : '#edf0e9';
   saveState();
 }
 
@@ -68,7 +69,13 @@ function updateDisplay() {
 
   display.textContent = formatted;
   timerRing.style.setProperty('--progress', `${progress}deg`);
-  document.title = timerId ? `${formatted} - Pomodoro` : 'Pomodoro Timer';
+  document.title = timerId ? `${formatted} — Fokus` : 'Fokus — Latihan Konsentrasi';
+}
+
+function updatePhaseBadge(label, active = false) {
+  const badge = document.getElementById('phaseBadge');
+  document.getElementById('phaseLabel').textContent = label;
+  badge.classList.toggle('active', active);
 }
 
 function setMode(minutes, button) {
@@ -78,11 +85,12 @@ function setMode(minutes, button) {
   timeLeft = minutes * 60;
 
   const labels = {
-    focus: 'Siap fokus',
-    short: 'Waktunya istirahat',
-    long: 'Istirahat panjang'
+    focus: 'Siap mulai',
+    short: 'Pulihkan energi',
+    long: 'Istirahat lebih lama'
   };
   timerStatus.textContent = labels[currentMode];
+  updatePhaseBadge(currentMode === 'focus' ? 'FOKUS' : 'JEDA');
 
   document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
   button.classList.add('active');
@@ -92,7 +100,8 @@ function setMode(minutes, button) {
 function startTimer() {
   if (timerId !== null) return;
   endsAt = Date.now() + timeLeft * 1000;
-  timerStatus.textContent = currentMode === 'focus' ? 'Sedang fokus...' : 'Beristirahat...';
+  timerStatus.textContent = currentMode === 'focus' ? 'Fokus penuh. Kamu pasti bisa.' : 'Tarik napas, pulihkan energi.';
+  updatePhaseBadge(currentMode === 'focus' ? 'FOKUS' : 'JEDA', true);
   document.getElementById('startBtn').disabled = true;
   document.getElementById('pauseBtn').disabled = false;
 
@@ -116,7 +125,8 @@ function pauseTimer() {
   document.getElementById('startBtn').disabled = false;
   document.getElementById('pauseBtn').disabled = true;
   if (timeLeft > 0) {
-    timerStatus.textContent = 'Timer dijeda';
+    timerStatus.textContent = 'Sesi dijeda';
+    updatePhaseBadge('DIJEDA');
   }
   updateDisplay();
 }
@@ -124,7 +134,8 @@ function pauseTimer() {
 function resetTimer() {
   pauseTimer();
   timeLeft = defaultMinutes * 60;
-  timerStatus.textContent = currentMode === 'focus' ? 'Siap fokus' : 'Siap istirahat';
+  timerStatus.textContent = currentMode === 'focus' ? 'Siap mulai' : 'Siap beristirahat';
+  updatePhaseBadge(currentMode === 'focus' ? 'SIAP' : 'JEDA');
   updateDisplay();
 }
 
@@ -145,13 +156,13 @@ function completeTimer() {
   }
 
   if ('Notification' in window && Notification.permission === 'granted') {
-    new Notification('Pomodoro selesai!', {
-      body: currentMode === 'focus' ? 'Waktunya istirahat sebentar.' : 'Siap kembali fokus?',
+    new Notification('Sesi selesai!', {
+      body: currentMode === 'focus' ? 'Kerja bagus. Saatnya istirahat.' : 'Istirahat selesai. Siap mulai lagi?',
     });
   }
 
-  if (reachedGoal) showToast(`Target harian tercapai! ${state.goal} sesi selesai.`);
-  else showToast(currentMode === 'focus' ? 'Sesi fokus selesai. Istirahat sebentar!' : 'Istirahat selesai. Saatnya fokus!');
+  if (reachedGoal) showToast(`Target hari ini tercapai: ${state.goal} sesi. Mantap!`);
+  else showToast(currentMode === 'focus' ? 'Sesi selesai. Kerja bagus—ambil jeda.' : 'Jeda selesai. Siap untuk sesi berikutnya?');
 
   const nextMode = currentMode === 'focus'
     ? (getToday().sessions % 4 === 0 ? 'long' : 'short')
@@ -162,7 +173,7 @@ function completeTimer() {
   if (state.autoStart) {
     startTimer();
   } else {
-    timerStatus.textContent = currentMode === 'focus' ? 'Sesi berikutnya siap' : 'Istirahat selesai';
+    timerStatus.textContent = currentMode === 'focus' ? 'Sesi berikutnya siap' : 'Jeda selesai, lanjut kapan saja';
   }
 }
 
@@ -218,6 +229,7 @@ function renderStats() {
   document.getElementById('todaySessions').textContent = today.sessions;
   document.getElementById('todayMinutes').textContent = today.minutes;
   document.getElementById('currentStreak').textContent = calculateStreak();
+  document.getElementById('goalSummary').textContent = `${Math.min(today.sessions, state.goal)} dari ${state.goal} sesi`;
 
   const progress = Math.min(100, (today.sessions / state.goal) * 100);
   document.getElementById('goalProgress').style.width = `${progress}%`;
@@ -279,7 +291,7 @@ document.getElementById('soundEnabled').addEventListener('change', event => {
 });
 
 document.getElementById('resetStatsBtn').addEventListener('click', () => {
-  if (window.confirm('Hapus semua riwayat sesi dan statistik?')) {
+  if (window.confirm('Hapus semua catatan sesi dan progres latihan?')) {
     state.sessions = {};
     saveState();
     renderStats();
@@ -288,7 +300,7 @@ document.getElementById('resetStatsBtn').addEventListener('click', () => {
 
 document.getElementById('notificationBtn').addEventListener('click', async () => {
   if (!('Notification' in window)) {
-    showToast('Browser ini tidak mendukung notifikasi.');
+    showToast('Browser ini belum mendukung notifikasi.');
     return;
   }
 
@@ -297,10 +309,10 @@ document.getElementById('notificationBtn').addEventListener('click', async () =>
   if (permission === 'granted') {
     button.classList.add('enabled');
     button.textContent = 'Notifikasi aktif';
-    showToast('Notifikasi browser diaktifkan.');
+    showToast('Notifikasi selesai diaktifkan.');
   } else {
     button.classList.remove('enabled');
-    showToast('Izin notifikasi belum diberikan.');
+    showToast('Izin notifikasi belum diaktifkan.');
   }
 });
 
