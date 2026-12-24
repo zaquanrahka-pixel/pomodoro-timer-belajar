@@ -146,9 +146,8 @@ function setMode(minutes, button) {
 
 function updateModeIndicator(button) {
   const modes = button.closest('.modes');
-  const indicator = modes.querySelector('.mode-indicator');
-  indicator.style.left = `${button.offsetLeft}px`;
-  indicator.style.width = `${button.offsetWidth}px`;
+  modes.style.setProperty('--indicator-left', `${button.offsetLeft}px`);
+  modes.style.setProperty('--indicator-width', `${button.offsetWidth}px`);
 }
 
 function showModeTip(mode) {
