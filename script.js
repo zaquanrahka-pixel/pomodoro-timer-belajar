@@ -17,6 +17,7 @@ let currentMode = 'focus';
 let timeLeft = defaultMinutes * 60;
 let timerId = null;
 let endsAt = null;
+let modeTipTimer = null;
 
 function loadState() {
   try {
@@ -67,9 +68,53 @@ function updateDisplay() {
   const formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
   const progress = defaultMinutes > 0 ? (1 - timeLeft / (defaultMinutes * 60)) * 360 : 0;
 
-  display.textContent = formatted;
+  renderTimerDigits(formatted);
   timerRing.style.setProperty('--progress', `${progress}deg`);
   document.title = timerId ? `${formatted} — Fokus` : 'Fokus — Latihan Konsentrasi';
+}
+
+function renderTimerDigits(formatted) {
+  const previous = display.dataset.value;
+  if (!previous) {
+    display.replaceChildren(...[...formatted].map(character => {
+      if (character === ':') {
+        const colon = document.createElement('span');
+        colon.className = 'timer-colon';
+        colon.textContent = character;
+        return colon;
+      }
+      const slot = document.createElement('span');
+      slot.className = 'digit-slot';
+      slot.dataset.value = character;
+      const digit = document.createElement('span');
+      digit.className = 'digit-current';
+      digit.textContent = character;
+      slot.appendChild(digit);
+      return slot;
+    }));
+    display.dataset.value = formatted;
+    return;
+  }
+
+  [...formatted].forEach((character, index) => {
+    const slot = display.children[index];
+    if (character === ':' || slot.dataset.value === character) return;
+
+    const current = slot.querySelector('.digit-current');
+    const next = document.createElement('span');
+    next.className = 'digit-entering';
+    next.textContent = character;
+    slot.replaceChildren(current, next);
+    slot.classList.add('rolling');
+    next.addEventListener('animationend', () => {
+      slot.replaceChildren(next);
+      next.className = 'digit-current';
+      slot.classList.remove('rolling');
+    }, { once: true });
+    slot.dataset.value = character;
+  });
+  display.dataset.value = formatted;
+  display.setAttribute('aria-label', `${formatted.slice(0, 2)} menit ${formatted.slice(3)} detik`);
 }
 
 function updatePhaseBadge(label, active = false) {
@@ -94,7 +139,29 @@ function setMode(minutes, button) {
 
   document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
   button.classList.add('active');
+  updateModeIndicator(button);
+  showModeTip(currentMode);
   updateDisplay();
+}
+
+function updateModeIndicator(button) {
+  const modes = button.closest('.modes');
+  const indicator = modes.querySelector('.mode-indicator');
+  indicator.style.width = `${button.offsetWidth}px`;
+  indicator.style.transform = `translateX(${button.offsetLeft - indicator.offsetLeft}px)`;
+}
+
+function showModeTip(mode) {
+  const descriptions = {
+    focus: 'Fokus · 25 menit untuk satu hal penting.',
+    short: 'Jeda singkat · 5 menit untuk rehat sejenak.',
+    long: 'Jeda panjang · 15 menit untuk pulihkan energi.'
+  };
+  const tip = document.getElementById('modeTip');
+  tip.textContent = descriptions[mode];
+  tip.classList.add('visible');
+  clearTimeout(modeTipTimer);
+  modeTipTimer = setTimeout(() => tip.classList.remove('visible'), 2600);
 }
 
 function startTimer() {
@@ -271,6 +338,24 @@ document.getElementById('themeBtn').addEventListener('click', () => {
   setTheme(state.theme === 'dark' ? 'light' : 'dark');
 });
 
+document.getElementById('statsToggle').addEventListener('click', event => {
+  const expanded = event.currentTarget.getAttribute('aria-expanded') === 'true';
+  const card = document.getElementById('statsCard');
+  const main = document.querySelector('main');
+  const timerCard = document.querySelector('.timer-card');
+  const content = document.getElementById('statsContent');
+  event.currentTarget.setAttribute('aria-expanded', String(!expanded));
+  card.classList.toggle('is-collapsed', expanded);
+  main.classList.toggle('stats-collapsed', expanded);
+  content.setAttribute('aria-hidden', String(expanded));
+  content.inert = expanded;
+  timerCard.classList.remove('animate-bloom');
+  requestAnimationFrame(() => {
+    timerCard.classList.add('animate-bloom');
+    timerCard.addEventListener('animationend', () => timerCard.classList.remove('animate-bloom'), { once: true });
+  });
+});
+
 document.getElementById('dailyGoal').value = String(state.goal);
 document.getElementById('dailyGoal').addEventListener('change', event => {
   state.goal = Number(event.target.value);
@@ -344,3 +429,11 @@ document.addEventListener('visibilitychange', () => {
 setTheme(state.theme);
 renderStats();
 updateDisplay();
+const activeModeButton = document.querySelector('.mode-btn.active');
+updateModeIndicator(activeModeButton);
+const modesContainer = document.querySelector('.modes');
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => updateModeIndicator(document.querySelector('.mode-btn.active'))).observe(modesContainer);
+} else {
+  window.addEventListener('resize', () => updateModeIndicator(document.querySelector('.mode-btn.active')), { passive: true });
+}

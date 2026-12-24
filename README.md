@@ -10,6 +10,8 @@ Timer Pomodoro dengan nuansa aplikasi latihan: pilih sesi fokus, ambil jeda, dan
 - **Kontrol sederhana:** Mulai sesi, jeda, atau atur ulang timer.
 - **Progres harian:** Catat sesi fokus, menit latihan, target harian, dan hari konsisten.
 - **Aktivitas mingguan:** Lihat jumlah sesi dalam tujuh hari terakhir.
+- **Animasi timer:** Angka bergulir saat hitung mundur dan pilihan mode berpindah dengan transisi.
+- **Panel progres ringkas:** Klik judul progres untuk menyembunyikan atau membuka statistik.
 - **Lanjut otomatis:** Mulai jeda atau sesi berikutnya secara otomatis.
 - **Tampilan gelap/terang** dan bunyi saat sesi selesai.
 - **Notifikasi browser** untuk memberi tahu saat timer selesai.

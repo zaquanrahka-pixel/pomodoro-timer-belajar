@@ -30,13 +30,15 @@
           <span class="live-badge" id="phaseBadge"><span></span><span id="phaseLabel">SIAP</span></span>
         </div>
         <div class="modes" role="group" aria-label="Mode timer">
+          <span class="mode-indicator" aria-hidden="true"></span>
           <button class="mode-btn active" type="button" data-mode="focus" data-minutes="25">Fokus</button>
           <button class="mode-btn" type="button" data-mode="short" data-minutes="5">Jeda singkat</button>
           <button class="mode-btn" type="button" data-mode="long" data-minutes="15">Jeda panjang</button>
         </div>
+        <div class="mode-tip" id="modeTip" role="status" aria-live="polite"></div>
 
         <div class="timer-ring" id="timerRing" role="timer" aria-live="off" aria-label="Waktu tersisa">
-          <div class="timer" id="display" aria-live="polite">25:00</div>
+          <div class="timer" id="display" aria-label="25 menit">25:00</div>
           <div class="timer-status" id="timerStatus">Siap mulai</div>
         </div>
 
@@ -53,12 +55,15 @@
         </div>
       </section>
 
-      <section class="stats-card" aria-label="Progres latihan">
+      <section class="stats-card" id="statsCard" aria-label="Progres latihan">
         <div class="stats-header">
-          <div>
-            <p class="card-kicker">PROGRES LATIHAN</p>
-            <h2>Hari ini</h2>
-          </div>
+          <button class="stats-toggle" id="statsToggle" type="button" aria-expanded="true" aria-controls="statsContent">
+            <span>
+              <span class="card-kicker">PROGRES LATIHAN</span>
+              <span class="stats-heading">Hari ini</span>
+            </span>
+            <span class="stats-toggle-icon" aria-hidden="true">⌄</span>
+          </button>
           <label class="goal-control">
             Target sesi
             <select id="dailyGoal" aria-label="Target sesi harian">
@@ -71,31 +76,35 @@
           </label>
         </div>
 
-        <div class="goal-caption"><span>Progres target</span><strong id="goalSummary">0 dari 8 sesi</strong></div>
-        <div class="progress-track" role="progressbar" aria-label="Kemajuan target harian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalTrack">
-          <div class="progress-bar" id="goalProgress"></div>
-        </div>
+        <div class="stats-content" id="statsContent">
+          <div class="stats-content-inner">
+            <div class="goal-caption"><span>Progres target</span><strong id="goalSummary">0 dari 8 sesi</strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Kemajuan target harian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalTrack">
+              <div class="progress-bar" id="goalProgress"></div>
+            </div>
 
-        <div class="stats-grid">
-          <div class="stat">
-            <strong id="todaySessions">0</strong>
-            <span>Sesi fokus</span>
-          </div>
-          <div class="stat">
-            <strong id="todayMinutes">0</strong>
-            <span>Menit latihan</span>
-          </div>
-          <div class="stat">
-            <strong id="currentStreak">0</strong>
-            <span>Hari konsisten</span>
-          </div>
-        </div>
+            <div class="stats-grid">
+              <div class="stat">
+                <strong id="todaySessions">0</strong>
+                <span>Sesi fokus</span>
+              </div>
+              <div class="stat">
+                <strong id="todayMinutes">0</strong>
+                <span>Menit latihan</span>
+              </div>
+              <div class="stat">
+                <strong id="currentStreak">0</strong>
+                <span>Hari konsisten</span>
+              </div>
+            </div>
 
-        <div class="history-header">
-          <h3>Aktivitas 7 hari</h3>
-          <button id="resetStatsBtn" class="text-btn" type="button">Hapus data</button>
+            <div class="history-header">
+              <h3>Aktivitas 7 hari</h3>
+              <button id="resetStatsBtn" class="text-btn" type="button">Hapus data</button>
+            </div>
+            <div class="history-chart" id="historyChart" aria-label="Grafik sesi tujuh hari terakhir"></div>
+          </div>
         </div>
-        <div class="history-chart" id="historyChart" aria-label="Grafik sesi tujuh hari terakhir"></div>
       </section>
     </main>
   </div>
