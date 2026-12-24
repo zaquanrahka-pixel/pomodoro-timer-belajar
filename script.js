@@ -360,22 +360,26 @@ document.getElementById('themeBtn').addEventListener('click', () => {
   setTheme(state.theme === 'dark' ? 'light' : 'dark');
 });
 
+function toggleCard(card, header, body) {
+  const isOpen = card.classList.toggle('is-open');
+  header.setAttribute('aria-expanded', String(isOpen));
+  body.setAttribute('aria-hidden', String(!isOpen));
+  body.inert = !isOpen;
+}
+
+document.getElementById('timerToggle').addEventListener('click', event => {
+  toggleCard(
+    event.currentTarget.closest('.timer-card'),
+    event.currentTarget,
+    document.getElementById('timerBody')
+  );
+});
 document.getElementById('statsToggle').addEventListener('click', event => {
-  const expanded = event.currentTarget.getAttribute('aria-expanded') === 'true';
-  const card = document.getElementById('statsCard');
-  const main = document.querySelector('main');
-  const timerCard = document.querySelector('.timer-card');
-  const content = document.getElementById('statsContent');
-  event.currentTarget.setAttribute('aria-expanded', String(!expanded));
-  card.classList.toggle('is-collapsed', expanded);
-  main.classList.toggle('stats-collapsed', expanded);
-  content.setAttribute('aria-hidden', String(expanded));
-  content.inert = expanded;
-  timerCard.classList.remove('animate-bloom');
-  requestAnimationFrame(() => {
-    timerCard.classList.add('animate-bloom');
-    timerCard.addEventListener('animationend', () => timerCard.classList.remove('animate-bloom'), { once: true });
-  });
+  toggleCard(
+    event.currentTarget.closest('.stats-card'),
+    event.currentTarget,
+    document.getElementById('statsContent')
+  );
 });
 
 document.getElementById('dailyGoal').value = String(state.goal);
